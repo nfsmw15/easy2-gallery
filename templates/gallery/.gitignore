@@ -1,0 +1,6 @@
+# Foto-Inhalte – nicht im Repo (Urheberrecht der Fotografen)
+photos/*
+!photos/.gitkeep
+
+# Konfiguration mit lokalen Pfaden
+../../system/config.user.php

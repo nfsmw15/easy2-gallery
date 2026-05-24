@@ -1,0 +1,10 @@
+# Fotos/Uploads nicht einchecken
+gallery/*
+!gallery/.htaccess
+templates/gallery/photos/*
+!templates/gallery/photos/.gitkeep
+
+*.log
+
+# Plugin-Installationsmarker (wird zur Laufzeit erzeugt)
+system/plugins/gallery/.installed
