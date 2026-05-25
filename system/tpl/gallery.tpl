@@ -24,20 +24,22 @@
 <script src="js/gallery.js" defer></script>
 
 <!-- Lightbox Modal -->
-<div id="gal-lightbox" class="modal fade" tabindex="-1" role="dialog">
+<div id="gal-lightbox" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" style="width:95vw;max-width:95vw;margin:2vh auto;">
-        <div class="modal-content" style="background:#111;border:none;border-radius:4px;">
-            <div class="modal-header" style="border:none;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;">
-                <span id="gal-lb-title" style="color:#ccc;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80%;"></span>
-                <button type="button" class="close" data-dismiss="modal" style="color:#fff;opacity:.8;font-size:28px;margin:0;flex-shrink:0;">&times;</button>
+        <div class="modal-content" style="background:#111;border:none;border-radius:4px;position:relative;">
+            <!-- Schließen-Button absolut positioniert — funktioniert in BS3/BS4/BS5 -->
+            <button id="gal-lb-close" type="button" style="position:absolute;top:8px;right:10px;z-index:10;background:rgba(0,0,0,.5);border:none;color:#fff;font-size:28px;line-height:1;padding:0 8px 2px;border-radius:3px;cursor:pointer;opacity:.85;">&times;</button>
+            <!-- Bild -->
+            <div style="padding:0;text-align:center;background:#000;line-height:0;border-radius:4px 4px 0 0;overflow:hidden;">
+                <img id="gal-lb-img" src="" alt="" style="max-width:100%;max-height:calc(90vh - 60px);width:auto;object-fit:contain;display:block;margin:0 auto;">
             </div>
-            <div class="modal-body" style="padding:0;text-align:center;background:#000;line-height:0;">
-                <img id="gal-lb-img" src="" alt="" style="max-width:100%;max-height:calc(92vh - 110px);width:auto;object-fit:contain;">
-            </div>
-            <div class="modal-footer" style="border:none;padding:8px;text-align:center;justify-content:center;">
-                <button id="gal-lb-prev" class="btn btn-sm <% btn_secondary %>">&laquo; Zurück</button>
-                <span id="gal-lb-counter" style="color:#aaa;margin:0 12px;font-size:13px;"></span>
-                <button id="gal-lb-next" class="btn btn-sm <% btn_secondary %>">Weiter &raquo;</button>
+            <!-- Footer: Navigation + Titel + Zähler -->
+            <div style="padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <button id="gal-lb-prev" class="btn btn-sm <% btn_secondary %>">&laquo;</button>
+                <span style="color:#aaa;font-size:12px;flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                    <span id="gal-lb-title"></span>&ensp;<span id="gal-lb-counter" style="opacity:.6;"></span>
+                </span>
+                <button id="gal-lb-next" class="btn btn-sm <% btn_secondary %>">&raquo;</button>
             </div>
         </div>
     </div>

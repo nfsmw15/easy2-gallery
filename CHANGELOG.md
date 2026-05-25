@@ -1,5 +1,14 @@
 # Changelog — easy2-gallery
 
+## [1.0.1] — 2026-05-25
+
+### Geändert
+- Lightbox komplett auf vanilla JS umgestellt — kein jQuery mehr nötig (BS5-kompatibel)
+- Schließen-Button absolut positioniert, unabhängig von Bootstrap-Modal-Header-Klassen
+- Lightbox funktioniert jetzt mit BS3, BS4 und BS5
+
+---
+
 ## [1.0.0] — 2026-05-24
 
 ### Breaking Changes
